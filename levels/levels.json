@@ -1,0 +1,4755 @@
+{
+ "version": 1,
+ "levels": [
+  {
+   "id": 1,
+   "width": 4,
+   "height": 5,
+   "capacity": 3,
+   "dockSlots": 3,
+   "walls": [],
+   "buses": [
+    {
+     "id": 1,
+     "color": "yellow",
+     "x": 3,
+     "y": 0,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "yellow",
+     "x": 2,
+     "y": 0,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "blue",
+     "x": 0,
+     "y": 1,
+     "dir": "down",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "blue",
+    "blue",
+    "blue",
+    "yellow",
+    "yellow",
+    "yellow",
+    "yellow",
+    "yellow",
+    "yellow"
+   ],
+   "moves": 8,
+   "seed": 20269124,
+   "difficulty": 0
+  },
+  {
+   "id": 2,
+   "width": 4,
+   "height": 5,
+   "capacity": 3,
+   "dockSlots": 3,
+   "walls": [],
+   "buses": [
+    {
+     "id": 1,
+     "color": "red",
+     "x": 0,
+     "y": 4,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "pink",
+     "x": 1,
+     "y": 2,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "pink",
+     "x": 0,
+     "y": 1,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "pink",
+     "x": 0,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "pink",
+    "pink",
+    "pink",
+    "red",
+    "red",
+    "red",
+    "pink",
+    "pink",
+    "pink",
+    "pink",
+    "pink",
+    "pink"
+   ],
+   "moves": 9,
+   "seed": 20277043,
+   "difficulty": 0
+  },
+  {
+   "id": 3,
+   "width": 4,
+   "height": 5,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [],
+   "buses": [
+    {
+     "id": 1,
+     "color": "green",
+     "x": 2,
+     "y": 4,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "purple",
+     "x": 3,
+     "y": 2,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "green",
+     "x": 0,
+     "y": 4,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "teal",
+     "x": 1,
+     "y": 0,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "purple",
+     "x": 2,
+     "y": 0,
+     "dir": "down",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "teal",
+    "green",
+    "teal",
+    "teal",
+    "green",
+    "green",
+    "green",
+    "green",
+    "green",
+    "purple",
+    "purple",
+    "purple",
+    "purple",
+    "purple",
+    "purple"
+   ],
+   "moves": 10,
+   "seed": 20284962,
+   "difficulty": 0.07
+  },
+  {
+   "id": 4,
+   "width": 5,
+   "height": 6,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [],
+   "buses": [
+    {
+     "id": 1,
+     "color": "teal",
+     "x": 2,
+     "y": 1,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "teal",
+     "x": 0,
+     "y": 1,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "purple",
+     "x": 1,
+     "y": 4,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "purple",
+     "x": 2,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "red",
+     "x": 0,
+     "y": 3,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "purple",
+     "x": 3,
+     "y": 3,
+     "dir": "left",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "red",
+    "red",
+    "red",
+    "purple",
+    "purple",
+    "purple",
+    "purple",
+    "purple",
+    "purple",
+    "teal",
+    "teal",
+    "purple",
+    "purple",
+    "teal",
+    "purple",
+    "teal",
+    "teal",
+    "teal"
+   ],
+   "moves": 11,
+   "seed": 20292881,
+   "difficulty": 0.12
+  },
+  {
+   "id": 5,
+   "width": 5,
+   "height": 6,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [],
+   "buses": [
+    {
+     "id": 1,
+     "color": "green",
+     "x": 0,
+     "y": 3,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "green",
+     "x": 2,
+     "y": 1,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "green",
+     "x": 0,
+     "y": 1,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "blue",
+     "x": 1,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "teal",
+     "x": 1,
+     "y": 4,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "blue",
+     "x": 0,
+     "y": 2,
+     "dir": "right",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "teal",
+    "teal",
+    "teal",
+    "blue",
+    "blue",
+    "blue",
+    "green",
+    "green",
+    "green",
+    "green",
+    "green",
+    "green",
+    "green",
+    "blue",
+    "green",
+    "green",
+    "blue",
+    "blue"
+   ],
+   "moves": 11,
+   "seed": 20300800,
+   "difficulty": 0.13
+  },
+  {
+   "id": 6,
+   "width": 5,
+   "height": 6,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     2,
+     4
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "pink",
+     "x": 1,
+     "y": 1,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "pink",
+     "x": 4,
+     "y": 0,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "teal",
+     "x": 1,
+     "y": 3,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "pink",
+     "x": 4,
+     "y": 3,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "blue",
+     "x": 0,
+     "y": 4,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "blue",
+     "x": 2,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "teal",
+    "pink",
+    "teal",
+    "pink",
+    "teal",
+    "blue",
+    "blue",
+    "pink",
+    "blue",
+    "pink",
+    "pink",
+    "pink",
+    "pink",
+    "pink",
+    "pink",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "moves": 10,
+   "seed": 20308719,
+   "difficulty": 0.25
+  },
+  {
+   "id": 7,
+   "width": 5,
+   "height": 6,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     1,
+     4
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "green",
+     "x": 0,
+     "y": 5,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "purple",
+     "x": 4,
+     "y": 0,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "purple",
+     "x": 1,
+     "y": 1,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "red",
+     "x": 2,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "red",
+     "x": 3,
+     "y": 2,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "purple",
+     "x": 0,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "green",
+    "green",
+    "green",
+    "purple",
+    "purple",
+    "red",
+    "red",
+    "purple",
+    "red",
+    "purple",
+    "purple",
+    "purple",
+    "red",
+    "red",
+    "red",
+    "purple",
+    "purple",
+    "purple"
+   ],
+   "moves": 10,
+   "seed": 20316638,
+   "difficulty": 0.23
+  },
+  {
+   "id": 8,
+   "width": 5,
+   "height": 6,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     1,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "red",
+     "x": 4,
+     "y": 3,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "green",
+     "x": 0,
+     "y": 4,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "red",
+     "x": 2,
+     "y": 3,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "blue",
+     "x": 3,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "teal",
+     "x": 1,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "green",
+     "x": 3,
+     "y": 1,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "teal",
+     "x": 3,
+     "y": 3,
+     "dir": "down",
+     "len": 3
+    }
+   ],
+   "queue": [
+    "teal",
+    "teal",
+    "teal",
+    "blue",
+    "blue",
+    "teal",
+    "blue",
+    "teal",
+    "teal",
+    "green",
+    "green",
+    "green",
+    "red",
+    "red",
+    "red",
+    "red",
+    "red",
+    "red",
+    "green",
+    "green",
+    "green"
+   ],
+   "moves": 11,
+   "seed": 20324557,
+   "difficulty": 0.37
+  },
+  {
+   "id": 9,
+   "width": 5,
+   "height": 6,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     2,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "red",
+     "x": 1,
+     "y": 4,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "red",
+     "x": 3,
+     "y": 1,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 3,
+     "color": "teal",
+     "x": 2,
+     "y": 5,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "yellow",
+     "x": 0,
+     "y": 3,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "green",
+     "x": 4,
+     "y": 2,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "green",
+     "x": 1,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "green",
+     "x": 4,
+     "y": 0,
+     "dir": "down",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "green",
+    "green",
+    "green",
+    "red",
+    "yellow",
+    "red",
+    "yellow",
+    "red",
+    "yellow",
+    "red",
+    "red",
+    "red",
+    "teal",
+    "teal",
+    "teal",
+    "green",
+    "green",
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "moves": 11,
+   "seed": 20332476,
+   "difficulty": 0.27
+  },
+  {
+   "id": 10,
+   "width": 5,
+   "height": 6,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     2,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "pink",
+     "x": 3,
+     "y": 2,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "teal",
+     "x": 2,
+     "y": 3,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "blue",
+     "x": 0,
+     "y": 0,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "teal",
+     "x": 3,
+     "y": 4,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "purple",
+     "x": 0,
+     "y": 5,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "blue",
+     "x": 3,
+     "y": 5,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "purple",
+     "x": 2,
+     "y": 1,
+     "dir": "left",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "blue",
+    "blue",
+    "blue",
+    "teal",
+    "teal",
+    "teal",
+    "pink",
+    "pink",
+    "pink",
+    "purple",
+    "purple",
+    "purple",
+    "teal",
+    "teal",
+    "teal",
+    "purple",
+    "blue",
+    "blue",
+    "blue",
+    "purple",
+    "purple"
+   ],
+   "moves": 11,
+   "seed": 20340395,
+   "difficulty": 0.22
+  },
+  {
+   "id": 11,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     3,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "pink",
+     "x": 3,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "teal",
+     "x": 0,
+     "y": 4,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "teal",
+     "x": 3,
+     "y": 0,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "red",
+     "x": 5,
+     "y": 4,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "red",
+     "x": 0,
+     "y": 0,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "red",
+     "x": 1,
+     "y": 1,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "blue",
+     "x": 3,
+     "y": 1,
+     "dir": "left",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "pink",
+    "pink",
+    "pink",
+    "red",
+    "red",
+    "red",
+    "red",
+    "red",
+    "red",
+    "teal",
+    "teal",
+    "teal",
+    "teal",
+    "teal",
+    "blue",
+    "red",
+    "teal",
+    "red",
+    "blue",
+    "blue",
+    "red"
+   ],
+   "moves": 10,
+   "seed": 20348314,
+   "difficulty": 0.23
+  },
+  {
+   "id": 12,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     4,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "blue",
+     "x": 1,
+     "y": 2,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "pink",
+     "x": 3,
+     "y": 0,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "yellow",
+     "x": 1,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "orange",
+     "x": 0,
+     "y": 1,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "yellow",
+     "x": 5,
+     "y": 4,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "blue",
+     "x": 3,
+     "y": 5,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "orange",
+     "x": 3,
+     "y": 4,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "blue",
+     "x": 3,
+     "y": 2,
+     "dir": "up",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "orange",
+    "orange",
+    "orange",
+    "yellow",
+    "yellow",
+    "yellow",
+    "pink",
+    "pink",
+    "pink",
+    "yellow",
+    "yellow",
+    "yellow",
+    "orange",
+    "orange",
+    "orange",
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "moves": 11,
+   "seed": 20356233,
+   "difficulty": 0.33
+  },
+  {
+   "id": 13,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     1,
+     1
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "orange",
+     "x": 5,
+     "y": 1,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "green",
+     "x": 3,
+     "y": 2,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "orange",
+     "x": 5,
+     "y": 4,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "green",
+     "x": 4,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "green",
+     "x": 0,
+     "y": 5,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "yellow",
+     "x": 1,
+     "y": 6,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 7,
+     "color": "blue",
+     "x": 2,
+     "y": 3,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "blue",
+     "x": 4,
+     "y": 3,
+     "dir": "up",
+     "len": 3
+    }
+   ],
+   "queue": [
+    "orange",
+    "orange",
+    "orange",
+    "yellow",
+    "yellow",
+    "yellow",
+    "green",
+    "green",
+    "green",
+    "blue",
+    "green",
+    "green",
+    "blue",
+    "blue",
+    "green",
+    "orange",
+    "orange",
+    "blue",
+    "orange",
+    "blue",
+    "blue",
+    "green",
+    "green",
+    "green"
+   ],
+   "moves": 11,
+   "seed": 20364152,
+   "difficulty": 0.48
+  },
+  {
+   "id": 14,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     4,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "purple",
+     "x": 2,
+     "y": 3,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "green",
+     "x": 2,
+     "y": 6,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 3,
+     "color": "green",
+     "x": 4,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "green",
+     "x": 3,
+     "y": 5,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "yellow",
+     "x": 0,
+     "y": 3,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "red",
+     "x": 1,
+     "y": 4,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 7,
+     "color": "green",
+     "x": 0,
+     "y": 2,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 8,
+     "color": "yellow",
+     "x": 3,
+     "y": 4,
+     "dir": "left",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "green",
+    "green",
+    "green",
+    "green",
+    "green",
+    "green",
+    "yellow",
+    "yellow",
+    "yellow",
+    "red",
+    "green",
+    "red",
+    "green",
+    "yellow",
+    "green",
+    "yellow",
+    "red",
+    "purple",
+    "purple",
+    "yellow",
+    "purple",
+    "green",
+    "green",
+    "green"
+   ],
+   "moves": 11,
+   "seed": 20372071,
+   "difficulty": 0.53
+  },
+  {
+   "id": 15,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     1,
+     5
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "blue",
+     "x": 0,
+     "y": 1,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "yellow",
+     "x": 5,
+     "y": 2,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "orange",
+     "x": 2,
+     "y": 2,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "green",
+     "x": 3,
+     "y": 6,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "green",
+     "x": 2,
+     "y": 0,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "yellow",
+     "x": 0,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "yellow",
+     "x": 4,
+     "y": 3,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "yellow",
+     "x": 1,
+     "y": 2,
+     "dir": "up",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "yellow",
+    "yellow",
+    "yellow",
+    "green",
+    "green",
+    "green",
+    "green",
+    "yellow",
+    "green",
+    "yellow",
+    "green",
+    "yellow",
+    "blue",
+    "blue",
+    "blue",
+    "yellow",
+    "yellow",
+    "yellow",
+    "orange",
+    "orange",
+    "orange",
+    "yellow",
+    "yellow",
+    "yellow"
+   ],
+   "moves": 11,
+   "seed": 20379990,
+   "difficulty": 0.41
+  },
+  {
+   "id": 16,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "pink",
+     "x": 3,
+     "y": 2,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "pink",
+     "x": 3,
+     "y": 1,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "red",
+     "x": 1,
+     "y": 0,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "purple",
+     "x": 5,
+     "y": 4,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "pink",
+     "x": 1,
+     "y": 6,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "yellow",
+     "x": 2,
+     "y": 4,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "red",
+     "x": 4,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "purple",
+     "x": 4,
+     "y": 6,
+     "dir": "left",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "pink",
+    "pink",
+    "purple",
+    "purple",
+    "pink",
+    "purple",
+    "purple",
+    "purple",
+    "pink",
+    "purple",
+    "pink",
+    "pink",
+    "yellow",
+    "yellow",
+    "yellow",
+    "pink",
+    "pink",
+    "pink",
+    "red",
+    "red",
+    "red",
+    "red",
+    "red",
+    "red"
+   ],
+   "moves": 11,
+   "seed": 20387909,
+   "difficulty": 0.44
+  },
+  {
+   "id": 17,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "orange",
+     "x": 1,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "red",
+     "x": 3,
+     "y": 5,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "orange",
+     "x": 1,
+     "y": 3,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "orange",
+     "x": 0,
+     "y": 2,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "green",
+     "x": 3,
+     "y": 3,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "yellow",
+     "x": 2,
+     "y": 6,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 7,
+     "color": "red",
+     "x": 0,
+     "y": 3,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "orange",
+     "x": 1,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "red",
+     "x": 3,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "orange",
+    "orange",
+    "orange",
+    "orange",
+    "orange",
+    "yellow",
+    "orange",
+    "yellow",
+    "yellow",
+    "red",
+    "orange",
+    "red",
+    "red",
+    "orange",
+    "orange",
+    "red",
+    "red",
+    "red",
+    "red",
+    "red",
+    "red",
+    "orange",
+    "orange",
+    "green",
+    "orange",
+    "green",
+    "green"
+   ],
+   "moves": 12,
+   "seed": 20395828,
+   "difficulty": 0.48
+  },
+  {
+   "id": 18,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "red",
+     "x": 0,
+     "y": 1,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "purple",
+     "x": 4,
+     "y": 0,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "red",
+     "x": 3,
+     "y": 5,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "red",
+     "x": 2,
+     "y": 2,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "yellow",
+     "x": 1,
+     "y": 4,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "orange",
+     "x": 1,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "yellow",
+     "x": 2,
+     "y": 5,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "purple",
+     "x": 0,
+     "y": 4,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "yellow",
+     "x": 0,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "purple",
+    "purple",
+    "purple",
+    "yellow",
+    "yellow",
+    "yellow",
+    "yellow",
+    "yellow",
+    "yellow",
+    "orange",
+    "purple",
+    "purple",
+    "purple",
+    "red",
+    "red",
+    "orange",
+    "red",
+    "orange",
+    "red",
+    "red",
+    "red",
+    "yellow",
+    "red",
+    "yellow",
+    "red",
+    "red",
+    "yellow"
+   ],
+   "moves": 12,
+   "seed": 20403747,
+   "difficulty": 0.51
+  },
+  {
+   "id": 19,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "purple",
+     "x": 1,
+     "y": 2,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "purple",
+     "x": 3,
+     "y": 4,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 3,
+     "color": "pink",
+     "x": 1,
+     "y": 5,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "pink",
+     "x": 1,
+     "y": 3,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "teal",
+     "x": 0,
+     "y": 5,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "pink",
+     "x": 3,
+     "y": 0,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "teal",
+     "x": 0,
+     "y": 3,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "purple",
+     "x": 1,
+     "y": 0,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "blue",
+     "x": 4,
+     "y": 6,
+     "dir": "left",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "purple",
+    "purple",
+    "purple",
+    "teal",
+    "teal",
+    "teal",
+    "teal",
+    "teal",
+    "teal",
+    "pink",
+    "purple",
+    "pink",
+    "pink",
+    "pink",
+    "pink",
+    "pink",
+    "purple",
+    "purple",
+    "pink",
+    "pink",
+    "blue",
+    "pink",
+    "blue",
+    "purple",
+    "purple",
+    "purple",
+    "blue"
+   ],
+   "moves": 12,
+   "seed": 20411666,
+   "difficulty": 0.41
+  },
+  {
+   "id": 20,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     4,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "blue",
+     "x": 3,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "blue",
+     "x": 5,
+     "y": 2,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "teal",
+     "x": 2,
+     "y": 1,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "pink",
+     "x": 1,
+     "y": 0,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "teal",
+     "x": 0,
+     "y": 5,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "pink",
+     "x": 0,
+     "y": 2,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 7,
+     "color": "orange",
+     "x": 4,
+     "y": 4,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "teal",
+     "x": 3,
+     "y": 3,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "orange",
+     "x": 1,
+     "y": 4,
+     "dir": "right",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "teal",
+    "teal",
+    "teal",
+    "pink",
+    "pink",
+    "pink",
+    "teal",
+    "orange",
+    "teal",
+    "orange",
+    "pink",
+    "teal",
+    "pink",
+    "pink",
+    "orange",
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "teal",
+    "teal",
+    "orange",
+    "orange",
+    "orange",
+    "teal"
+   ],
+   "moves": 12,
+   "seed": 20419585,
+   "difficulty": 0.53
+  },
+  {
+   "id": 21,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "purple",
+     "x": 5,
+     "y": 1,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "red",
+     "x": 0,
+     "y": 6,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 3,
+     "color": "pink",
+     "x": 3,
+     "y": 6,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "red",
+     "x": 1,
+     "y": 3,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "purple",
+     "x": 4,
+     "y": 1,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "blue",
+     "x": 2,
+     "y": 0,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 7,
+     "color": "blue",
+     "x": 0,
+     "y": 1,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "green",
+     "x": 2,
+     "y": 3,
+     "dir": "down",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "purple",
+    "purple",
+    "blue",
+    "blue",
+    "purple",
+    "blue",
+    "red",
+    "red",
+    "red",
+    "green",
+    "red",
+    "red",
+    "green",
+    "red",
+    "green",
+    "pink",
+    "pink",
+    "pink",
+    "blue",
+    "purple",
+    "blue",
+    "blue",
+    "purple",
+    "purple"
+   ],
+   "moves": 11,
+   "seed": 20427504,
+   "difficulty": 0.65
+  },
+  {
+   "id": 22,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "blue",
+     "x": 2,
+     "y": 4,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "yellow",
+     "x": 5,
+     "y": 4,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 3,
+     "color": "pink",
+     "x": 1,
+     "y": 0,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "yellow",
+     "x": 3,
+     "y": 3,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "green",
+     "x": 2,
+     "y": 2,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "pink",
+     "x": 1,
+     "y": 4,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "orange",
+     "x": 0,
+     "y": 2,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 8,
+     "color": "blue",
+     "x": 4,
+     "y": 0,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 9,
+     "color": "orange",
+     "x": 0,
+     "y": 0,
+     "dir": "up",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "pink",
+    "pink",
+    "blue",
+    "pink",
+    "blue",
+    "blue",
+    "pink",
+    "pink",
+    "pink",
+    "green",
+    "yellow",
+    "green",
+    "yellow",
+    "yellow",
+    "green",
+    "yellow",
+    "yellow",
+    "orange",
+    "yellow",
+    "blue",
+    "blue",
+    "blue",
+    "orange",
+    "orange",
+    "orange",
+    "orange",
+    "orange"
+   ],
+   "moves": 12,
+   "seed": 20435423,
+   "difficulty": 0.58
+  },
+  {
+   "id": 23,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "orange",
+     "x": 4,
+     "y": 0,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "blue",
+     "x": 1,
+     "y": 1,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "teal",
+     "x": 0,
+     "y": 3,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "blue",
+     "x": 3,
+     "y": 2,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "yellow",
+     "x": 0,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "green",
+     "x": 3,
+     "y": 6,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "green",
+     "x": 5,
+     "y": 1,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "orange",
+     "x": 1,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "orange",
+    "green",
+    "orange",
+    "orange",
+    "orange",
+    "orange",
+    "orange",
+    "green",
+    "green",
+    "blue",
+    "blue",
+    "green",
+    "yellow",
+    "yellow",
+    "teal",
+    "blue",
+    "yellow",
+    "teal",
+    "green",
+    "green",
+    "teal",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "moves": 11,
+   "seed": 20443342,
+   "difficulty": 0.65
+  },
+  {
+   "id": 24,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "red",
+     "x": 1,
+     "y": 2,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "teal",
+     "x": 1,
+     "y": 1,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "yellow",
+     "x": 2,
+     "y": 5,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "teal",
+     "x": 4,
+     "y": 4,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "blue",
+     "x": 1,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "red",
+     "x": 0,
+     "y": 1,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "purple",
+     "x": 4,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "blue",
+     "x": 5,
+     "y": 1,
+     "dir": "up",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "blue",
+    "blue",
+    "red",
+    "red",
+    "red",
+    "red",
+    "blue",
+    "red",
+    "red",
+    "purple",
+    "purple",
+    "yellow",
+    "teal",
+    "purple",
+    "teal",
+    "teal",
+    "teal",
+    "yellow",
+    "blue",
+    "blue",
+    "blue",
+    "yellow",
+    "teal",
+    "teal"
+   ],
+   "moves": 11,
+   "seed": 20451261,
+   "difficulty": 0.68
+  },
+  {
+   "id": 25,
+   "width": 6,
+   "height": 7,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "blue",
+     "x": 1,
+     "y": 0,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "red",
+     "x": 2,
+     "y": 6,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "orange",
+     "x": 0,
+     "y": 5,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "red",
+     "x": 1,
+     "y": 2,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "teal",
+     "x": 0,
+     "y": 2,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "orange",
+     "x": 4,
+     "y": 0,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "teal",
+     "x": 0,
+     "y": 6,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "yellow",
+     "x": 2,
+     "y": 1,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 9,
+     "color": "red",
+     "x": 3,
+     "y": 4,
+     "dir": "left",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "orange",
+    "orange",
+    "orange",
+    "teal",
+    "teal",
+    "teal",
+    "blue",
+    "yellow",
+    "yellow",
+    "yellow",
+    "blue",
+    "blue",
+    "teal",
+    "red",
+    "red",
+    "red",
+    "teal",
+    "teal",
+    "red",
+    "red",
+    "red",
+    "red",
+    "red",
+    "orange",
+    "orange",
+    "red",
+    "orange"
+   ],
+   "moves": 12,
+   "seed": 20459180,
+   "difficulty": 0.62
+  },
+  {
+   "id": 26,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     2,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "yellow",
+     "x": 2,
+     "y": 7,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "purple",
+     "x": 2,
+     "y": 0,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 3,
+     "color": "teal",
+     "x": 0,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "purple",
+     "x": 5,
+     "y": 5,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "green",
+     "x": 2,
+     "y": 1,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "teal",
+     "x": 1,
+     "y": 3,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "pink",
+     "x": 3,
+     "y": 3,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "teal",
+     "x": 0,
+     "y": 5,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 9,
+     "color": "yellow",
+     "x": 5,
+     "y": 1,
+     "dir": "up",
+     "len": 3
+    }
+   ],
+   "queue": [
+    "teal",
+    "teal",
+    "teal",
+    "teal",
+    "teal",
+    "purple",
+    "teal",
+    "purple",
+    "yellow",
+    "teal",
+    "teal",
+    "yellow",
+    "yellow",
+    "purple",
+    "teal",
+    "yellow",
+    "yellow",
+    "purple",
+    "purple",
+    "purple",
+    "yellow",
+    "green",
+    "green",
+    "green",
+    "pink",
+    "pink",
+    "pink"
+   ],
+   "moves": 12,
+   "seed": 20467099,
+   "difficulty": 0.61
+  },
+  {
+   "id": 27,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     2,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "green",
+     "x": 5,
+     "y": 6,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "yellow",
+     "x": 2,
+     "y": 7,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "purple",
+     "x": 3,
+     "y": 1,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "red",
+     "x": 2,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "purple",
+     "x": 4,
+     "y": 3,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "green",
+     "x": 3,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "red",
+     "x": 0,
+     "y": 7,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "orange",
+     "x": 5,
+     "y": 0,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "orange",
+     "x": 0,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "red",
+    "orange",
+    "purple",
+    "orange",
+    "purple",
+    "orange",
+    "red",
+    "purple",
+    "red",
+    "green",
+    "green",
+    "green",
+    "orange",
+    "yellow",
+    "yellow",
+    "green",
+    "yellow",
+    "orange",
+    "orange",
+    "green",
+    "purple",
+    "purple",
+    "purple",
+    "green",
+    "red",
+    "red",
+    "red"
+   ],
+   "moves": 12,
+   "seed": 20475018,
+   "difficulty": 0.71
+  },
+  {
+   "id": 28,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "purple",
+     "x": 1,
+     "y": 5,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "yellow",
+     "x": 0,
+     "y": 1,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 3,
+     "color": "purple",
+     "x": 4,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "pink",
+     "x": 1,
+     "y": 0,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "green",
+     "x": 1,
+     "y": 2,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "purple",
+     "x": 5,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "green",
+     "x": 0,
+     "y": 7,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 8,
+     "color": "orange",
+     "x": 2,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "yellow",
+     "x": 5,
+     "y": 3,
+     "dir": "down",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "yellow",
+    "yellow",
+    "yellow",
+    "purple",
+    "yellow",
+    "purple",
+    "purple",
+    "yellow",
+    "green",
+    "purple",
+    "purple",
+    "yellow",
+    "purple",
+    "green",
+    "green",
+    "pink",
+    "green",
+    "green",
+    "pink",
+    "green",
+    "pink",
+    "orange",
+    "orange",
+    "orange",
+    "purple",
+    "purple",
+    "purple"
+   ],
+   "moves": 12,
+   "seed": 20482937,
+   "difficulty": 0.68
+  },
+  {
+   "id": 29,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     4,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "red",
+     "x": 3,
+     "y": 5,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "green",
+     "x": 3,
+     "y": 2,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "teal",
+     "x": 1,
+     "y": 2,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "red",
+     "x": 2,
+     "y": 6,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "pink",
+     "x": 1,
+     "y": 7,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "blue",
+     "x": 5,
+     "y": 3,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "blue",
+     "x": 5,
+     "y": 6,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "teal",
+     "x": 0,
+     "y": 0,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "green",
+     "x": 0,
+     "y": 6,
+     "dir": "right",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "red",
+    "red",
+    "blue",
+    "red",
+    "teal",
+    "blue",
+    "blue",
+    "pink",
+    "teal",
+    "pink",
+    "teal",
+    "pink",
+    "green",
+    "blue",
+    "green",
+    "green",
+    "blue",
+    "red",
+    "red",
+    "blue",
+    "red",
+    "green",
+    "green",
+    "teal",
+    "green",
+    "teal",
+    "teal"
+   ],
+   "moves": 12,
+   "seed": 20490856,
+   "difficulty": 0.67
+  },
+  {
+   "id": 30,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "teal",
+     "x": 1,
+     "y": 1,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "yellow",
+     "x": 1,
+     "y": 4,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "teal",
+     "x": 0,
+     "y": 2,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "red",
+     "x": 0,
+     "y": 7,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "yellow",
+     "x": 0,
+     "y": 4,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "teal",
+     "x": 2,
+     "y": 2,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 7,
+     "color": "teal",
+     "x": 5,
+     "y": 0,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "green",
+     "x": 3,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "red",
+     "x": 1,
+     "y": 5,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 10,
+     "color": "red",
+     "x": 5,
+     "y": 4,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 11,
+     "color": "orange",
+     "x": 3,
+     "y": 7,
+     "dir": "right",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "red",
+    "teal",
+    "red",
+    "teal",
+    "red",
+    "teal",
+    "teal",
+    "teal",
+    "teal",
+    "red",
+    "red",
+    "red",
+    "teal",
+    "teal",
+    "teal",
+    "yellow",
+    "yellow",
+    "orange",
+    "green",
+    "green",
+    "yellow",
+    "teal",
+    "green",
+    "yellow",
+    "teal",
+    "orange",
+    "teal",
+    "yellow",
+    "orange",
+    "red",
+    "red",
+    "red",
+    "yellow"
+   ],
+   "moves": 14,
+   "seed": 20498775,
+   "difficulty": 0.58
+  },
+  {
+   "id": 31,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     1,
+     5
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "blue",
+     "x": 2,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "green",
+     "x": 4,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "purple",
+     "x": 2,
+     "y": 7,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "pink",
+     "x": 5,
+     "y": 2,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "teal",
+     "x": 2,
+     "y": 2,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "teal",
+     "x": 1,
+     "y": 1,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 7,
+     "color": "teal",
+     "x": 3,
+     "y": 3,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "blue",
+     "x": 5,
+     "y": 4,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "pink",
+     "x": 2,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 10,
+     "color": "teal",
+     "x": 2,
+     "y": 1,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 11,
+     "color": "green",
+     "x": 0,
+     "y": 1,
+     "dir": "down",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "green",
+    "purple",
+    "green",
+    "green",
+    "purple",
+    "purple",
+    "teal",
+    "teal",
+    "green",
+    "blue",
+    "blue",
+    "blue",
+    "green",
+    "teal",
+    "green",
+    "pink",
+    "teal",
+    "teal",
+    "pink",
+    "pink",
+    "pink",
+    "pink",
+    "teal",
+    "teal",
+    "pink",
+    "teal",
+    "teal",
+    "blue",
+    "blue",
+    "teal",
+    "teal",
+    "teal",
+    "blue"
+   ],
+   "moves": 13,
+   "seed": 20506694,
+   "difficulty": 0.81
+  },
+  {
+   "id": 32,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "pink",
+     "x": 1,
+     "y": 5,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "red",
+     "x": 3,
+     "y": 3,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 3,
+     "color": "yellow",
+     "x": 0,
+     "y": 5,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "orange",
+     "x": 2,
+     "y": 7,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "yellow",
+     "x": 1,
+     "y": 4,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "pink",
+     "x": 3,
+     "y": 4,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "blue",
+     "x": 2,
+     "y": 1,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "orange",
+     "x": 3,
+     "y": 0,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 9,
+     "color": "pink",
+     "x": 5,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 10,
+     "color": "yellow",
+     "x": 0,
+     "y": 1,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 11,
+     "color": "blue",
+     "x": 0,
+     "y": 0,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 12,
+     "color": "orange",
+     "x": 1,
+     "y": 1,
+     "dir": "down",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "pink",
+    "pink",
+    "pink",
+    "pink",
+    "pink",
+    "pink",
+    "orange",
+    "orange",
+    "orange",
+    "orange",
+    "orange",
+    "blue",
+    "pink",
+    "orange",
+    "pink",
+    "blue",
+    "pink",
+    "blue",
+    "yellow",
+    "yellow",
+    "yellow",
+    "orange",
+    "orange",
+    "yellow",
+    "yellow",
+    "red",
+    "orange",
+    "red",
+    "red",
+    "yellow",
+    "yellow",
+    "yellow",
+    "yellow",
+    "blue",
+    "blue",
+    "blue"
+   ],
+   "moves": 14,
+   "seed": 20514613,
+   "difficulty": 0.63
+  },
+  {
+   "id": 33,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     4,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "blue",
+     "x": 5,
+     "y": 4,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "yellow",
+     "x": 0,
+     "y": 0,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 3,
+     "color": "pink",
+     "x": 5,
+     "y": 1,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "blue",
+     "x": 2,
+     "y": 6,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "red",
+     "x": 0,
+     "y": 5,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "blue",
+     "x": 1,
+     "y": 1,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "pink",
+     "x": 4,
+     "y": 7,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "orange",
+     "x": 0,
+     "y": 1,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "orange",
+     "x": 4,
+     "y": 4,
+     "dir": "down",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "yellow",
+    "yellow",
+    "yellow",
+    "orange",
+    "orange",
+    "orange",
+    "red",
+    "blue",
+    "red",
+    "pink",
+    "red",
+    "blue",
+    "pink",
+    "pink",
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "pink",
+    "pink",
+    "pink",
+    "blue",
+    "blue",
+    "orange",
+    "orange",
+    "blue",
+    "orange"
+   ],
+   "moves": 11,
+   "seed": 20522532,
+   "difficulty": 0.77
+  },
+  {
+   "id": 34,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "teal",
+     "x": 3,
+     "y": 1,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "red",
+     "x": 2,
+     "y": 1,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "green",
+     "x": 0,
+     "y": 0,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "blue",
+     "x": 0,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "teal",
+     "x": 1,
+     "y": 5,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "red",
+     "x": 1,
+     "y": 7,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "pink",
+     "x": 4,
+     "y": 2,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "blue",
+     "x": 2,
+     "y": 6,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "red",
+     "x": 3,
+     "y": 7,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 10,
+     "color": "purple",
+     "x": 2,
+     "y": 3,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 11,
+     "color": "blue",
+     "x": 1,
+     "y": 2,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 12,
+     "color": "green",
+     "x": 1,
+     "y": 0,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 13,
+     "color": "blue",
+     "x": 5,
+     "y": 4,
+     "dir": "up",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "red",
+    "red",
+    "red",
+    "blue",
+    "red",
+    "teal",
+    "teal",
+    "red",
+    "red",
+    "pink",
+    "pink",
+    "pink",
+    "teal",
+    "blue",
+    "blue",
+    "teal",
+    "blue",
+    "blue",
+    "blue",
+    "blue",
+    "teal",
+    "teal",
+    "blue",
+    "blue",
+    "green",
+    "blue",
+    "green",
+    "green",
+    "blue",
+    "green",
+    "red",
+    "purple",
+    "purple",
+    "purple",
+    "blue",
+    "green",
+    "green",
+    "red",
+    "red"
+   ],
+   "moves": 15,
+   "seed": 20530451,
+   "difficulty": 0.84
+  },
+  {
+   "id": 35,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "pink",
+     "x": 4,
+     "y": 5,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "purple",
+     "x": 4,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "yellow",
+     "x": 4,
+     "y": 2,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "pink",
+     "x": 3,
+     "y": 3,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "blue",
+     "x": 3,
+     "y": 4,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "purple",
+     "x": 2,
+     "y": 7,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "blue",
+     "x": 0,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "pink",
+     "x": 1,
+     "y": 3,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "blue",
+     "x": 0,
+     "y": 7,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 10,
+     "color": "yellow",
+     "x": 2,
+     "y": 1,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 11,
+     "color": "teal",
+     "x": 0,
+     "y": 1,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 12,
+     "color": "purple",
+     "x": 5,
+     "y": 6,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 13,
+     "color": "orange",
+     "x": 1,
+     "y": 4,
+     "dir": "up",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "yellow",
+    "yellow",
+    "blue",
+    "blue",
+    "yellow",
+    "blue",
+    "teal",
+    "teal",
+    "blue",
+    "blue",
+    "blue",
+    "teal",
+    "yellow",
+    "yellow",
+    "yellow",
+    "purple",
+    "purple",
+    "purple",
+    "pink",
+    "pink",
+    "pink",
+    "purple",
+    "purple",
+    "purple",
+    "pink",
+    "pink",
+    "pink",
+    "orange",
+    "purple",
+    "pink",
+    "purple",
+    "blue",
+    "pink",
+    "pink",
+    "orange",
+    "purple",
+    "blue",
+    "orange",
+    "blue"
+   ],
+   "moves": 15,
+   "seed": 20538370,
+   "difficulty": 0.68
+  },
+  {
+   "id": 36,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "orange",
+     "x": 2,
+     "y": 7,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "blue",
+     "x": 1,
+     "y": 6,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 3,
+     "color": "teal",
+     "x": 5,
+     "y": 6,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "yellow",
+     "x": 1,
+     "y": 3,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "teal",
+     "x": 2,
+     "y": 2,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "pink",
+     "x": 5,
+     "y": 1,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "teal",
+     "x": 3,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "purple",
+     "x": 0,
+     "y": 7,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "pink",
+     "x": 1,
+     "y": 5,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 10,
+     "color": "purple",
+     "x": 0,
+     "y": 2,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 11,
+     "color": "orange",
+     "x": 0,
+     "y": 0,
+     "dir": "up",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "purple",
+    "purple",
+    "purple",
+    "pink",
+    "blue",
+    "pink",
+    "pink",
+    "blue",
+    "purple",
+    "blue",
+    "purple",
+    "purple",
+    "teal",
+    "orange",
+    "teal",
+    "orange",
+    "teal",
+    "teal",
+    "teal",
+    "orange",
+    "teal",
+    "orange",
+    "orange",
+    "orange",
+    "teal",
+    "teal",
+    "pink",
+    "yellow",
+    "yellow",
+    "yellow",
+    "pink",
+    "teal",
+    "pink"
+   ],
+   "moves": 13,
+   "seed": 20546289,
+   "difficulty": 0.83
+  },
+  {
+   "id": 37,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "purple",
+     "x": 0,
+     "y": 0,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "green",
+     "x": 4,
+     "y": 1,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "blue",
+     "x": 3,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "blue",
+     "x": 2,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 5,
+     "color": "green",
+     "x": 4,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "pink",
+     "x": 2,
+     "y": 2,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "red",
+     "x": 1,
+     "y": 0,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "orange",
+     "x": 4,
+     "y": 7,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "red",
+     "x": 4,
+     "y": 4,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 10,
+     "color": "pink",
+     "x": 0,
+     "y": 4,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 11,
+     "color": "purple",
+     "x": 1,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "blue",
+    "blue",
+    "pink",
+    "orange",
+    "orange",
+    "orange",
+    "pink",
+    "pink",
+    "blue",
+    "purple",
+    "purple",
+    "red",
+    "purple",
+    "red",
+    "purple",
+    "red",
+    "green",
+    "purple",
+    "purple",
+    "red",
+    "blue",
+    "green",
+    "green",
+    "red",
+    "red",
+    "blue",
+    "blue",
+    "green",
+    "pink",
+    "green",
+    "green",
+    "pink",
+    "pink"
+   ],
+   "moves": 13,
+   "seed": 20554208,
+   "difficulty": 0.88
+  },
+  {
+   "id": 38,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     4,
+     1
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     1,
+     5
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "red",
+     "x": 3,
+     "y": 4,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 2,
+     "color": "teal",
+     "x": 1,
+     "y": 1,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "green",
+     "x": 1,
+     "y": 2,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 4,
+     "color": "yellow",
+     "x": 0,
+     "y": 7,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "yellow",
+     "x": 0,
+     "y": 4,
+     "dir": "left",
+     "len": 3
+    },
+    {
+     "id": 6,
+     "color": "yellow",
+     "x": 5,
+     "y": 4,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 7,
+     "color": "green",
+     "x": 0,
+     "y": 1,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "teal",
+     "x": 4,
+     "y": 7,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "yellow",
+     "x": 5,
+     "y": 2,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 10,
+     "color": "teal",
+     "x": 4,
+     "y": 5,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 11,
+     "color": "pink",
+     "x": 3,
+     "y": 3,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 12,
+     "color": "yellow",
+     "x": 3,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 13,
+     "color": "orange",
+     "x": 0,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "yellow",
+    "yellow",
+    "yellow",
+    "red",
+    "orange",
+    "red",
+    "yellow",
+    "yellow",
+    "yellow",
+    "orange",
+    "red",
+    "orange",
+    "yellow",
+    "yellow",
+    "yellow",
+    "pink",
+    "pink",
+    "pink",
+    "teal",
+    "green",
+    "green",
+    "teal",
+    "green",
+    "teal",
+    "yellow",
+    "teal",
+    "teal",
+    "green",
+    "green",
+    "green",
+    "yellow",
+    "yellow",
+    "teal",
+    "yellow",
+    "yellow",
+    "yellow",
+    "teal",
+    "teal",
+    "teal"
+   ],
+   "moves": 15,
+   "seed": 20562127,
+   "difficulty": 0.88
+  },
+  {
+   "id": 39,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "blue",
+     "x": 2,
+     "y": 4,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "pink",
+     "x": 1,
+     "y": 1,
+     "dir": "up",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "pink",
+     "x": 3,
+     "y": 6,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "purple",
+     "x": 2,
+     "y": 7,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "purple",
+     "x": 1,
+     "y": 6,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "green",
+     "x": 3,
+     "y": 3,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "purple",
+     "x": 4,
+     "y": 1,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "yellow",
+     "x": 2,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 9,
+     "color": "blue",
+     "x": 3,
+     "y": 4,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 10,
+     "color": "orange",
+     "x": 5,
+     "y": 2,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 11,
+     "color": "purple",
+     "x": 0,
+     "y": 0,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 12,
+     "color": "green",
+     "x": 4,
+     "y": 5,
+     "dir": "right",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "pink",
+    "yellow",
+    "pink",
+    "yellow",
+    "yellow",
+    "purple",
+    "purple",
+    "pink",
+    "purple",
+    "purple",
+    "purple",
+    "purple",
+    "pink",
+    "purple",
+    "pink",
+    "purple",
+    "pink",
+    "purple",
+    "purple",
+    "blue",
+    "purple",
+    "blue",
+    "blue",
+    "purple",
+    "orange",
+    "blue",
+    "blue",
+    "green",
+    "green",
+    "orange",
+    "blue",
+    "orange",
+    "green",
+    "green",
+    "green",
+    "green"
+   ],
+   "moves": 14,
+   "seed": 20570046,
+   "difficulty": 0.9
+  },
+  {
+   "id": 40,
+   "width": 6,
+   "height": 8,
+   "capacity": 3,
+   "dockSlots": 4,
+   "walls": [
+    [
+     4,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "buses": [
+    {
+     "id": 1,
+     "color": "orange",
+     "x": 3,
+     "y": 1,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 2,
+     "color": "teal",
+     "x": 1,
+     "y": 2,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 3,
+     "color": "pink",
+     "x": 2,
+     "y": 7,
+     "dir": "right",
+     "len": 3
+    },
+    {
+     "id": 4,
+     "color": "yellow",
+     "x": 0,
+     "y": 0,
+     "dir": "down",
+     "len": 3
+    },
+    {
+     "id": 5,
+     "color": "purple",
+     "x": 5,
+     "y": 6,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 6,
+     "color": "purple",
+     "x": 2,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 7,
+     "color": "purple",
+     "x": 0,
+     "y": 3,
+     "dir": "down",
+     "len": 2
+    },
+    {
+     "id": 8,
+     "color": "green",
+     "x": 5,
+     "y": 2,
+     "dir": "up",
+     "len": 3
+    },
+    {
+     "id": 9,
+     "color": "pink",
+     "x": 4,
+     "y": 0,
+     "dir": "left",
+     "len": 2
+    },
+    {
+     "id": 10,
+     "color": "green",
+     "x": 0,
+     "y": 7,
+     "dir": "right",
+     "len": 2
+    },
+    {
+     "id": 11,
+     "color": "yellow",
+     "x": 1,
+     "y": 3,
+     "dir": "left",
+     "len": 2
+    }
+   ],
+   "queue": [
+    "orange",
+    "orange",
+    "orange",
+    "purple",
+    "green",
+    "purple",
+    "pink",
+    "pink",
+    "pink",
+    "purple",
+    "green",
+    "green",
+    "purple",
+    "yellow",
+    "purple",
+    "yellow",
+    "teal",
+    "yellow",
+    "purple",
+    "purple",
+    "pink",
+    "green",
+    "purple",
+    "purple",
+    "green",
+    "pink",
+    "yellow",
+    "pink",
+    "teal",
+    "teal",
+    "yellow",
+    "yellow",
+    "green"
+   ],
+   "moves": 13,
+   "seed": 20577965,
+   "difficulty": 0.94
+  }
+ ]
+}
