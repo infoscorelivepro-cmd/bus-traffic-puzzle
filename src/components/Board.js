@@ -1,10 +1,13 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { BUS_COLORS, UI, ARROWS } from '../theme';
+import { Animated, Easing, Platform, Pressable, StyleSheet, View } from 'react-native';
+import Svg, { Defs, Line, Pattern, Rect, Circle } from 'react-native-svg';
+import { BUS_COLORS, UI } from '../theme';
 import { DIRS, isVertical } from '../game/engine';
+import { BusArt, ConeArt } from './art';
 
 const ND = Platform.OS !== 'web';
 const PAD = 3;
+const FRAME = 12; // grass/curb frame around the asphalt
 
 /**
  * The parking lot. Buses are absolutely positioned on a grid of `cell` px.
@@ -15,24 +18,13 @@ export default function Board({ level, parked, cell, anims, hintId, onTapBus, on
   const H = level.height * cell;
   const parkedSet = new Set(parked);
 
-  const lines = [];
-  for (let x = 1; x < level.width; x++) {
-    lines.push(<View key={'v' + x} style={[styles.vline, { left: x * cell - 0.5, height: H }]} />);
-  }
-  for (let y = 1; y < level.height; y++) {
-    lines.push(<View key={'h' + y} style={[styles.hline, { top: y * cell - 0.5, width: W }]} />);
-  }
-
   return (
-    <View style={[styles.lot, { width: W + 8, height: H + 8 }]}>
+    <View style={[styles.frame, { width: W + FRAME * 2, height: H + FRAME * 2 }]}>
       <View style={{ width: W, height: H }}>
-        {lines}
+        <LotSurface w={level.width} h={level.height} cell={cell} />
         {(level.walls || []).map(([x, y]) => (
-          <View
-            key={'w' + x + y}
-            style={[styles.wall, { left: x * cell + PAD, top: y * cell + PAD, width: cell - PAD * 2, height: cell - PAD * 2 }]}
-          >
-            <Text style={[styles.wallText, { fontSize: cell * 0.35 }]}>✕</Text>
+          <View key={'w' + x + '-' + y} style={{ position: 'absolute', left: x * cell, top: y * cell }}>
+            <ConeArt size={cell} />
           </View>
         ))}
         {level.buses
@@ -56,9 +48,37 @@ export default function Board({ level, parked, cell, anims, hintId, onTapBus, on
   );
 }
 
+/** Asphalt with painted parking bays. */
+function LotSurface({ w, h, cell }) {
+  const W = w * cell;
+  const H = h * cell;
+  const lines = [];
+  for (let x = 1; x < w; x++) {
+    lines.push(<Line key={'v' + x} x1={x * cell} y1={6} x2={x * cell} y2={H - 6} stroke={UI.line} strokeWidth={2} strokeDasharray={`${cell * 0.28} ${cell * 0.18}`} />);
+  }
+  for (let y = 1; y < h; y++) {
+    lines.push(<Line key={'h' + y} x1={6} y1={y * cell} x2={W - 6} y2={y * cell} stroke={UI.line} strokeWidth={2} strokeDasharray={`${cell * 0.28} ${cell * 0.18}`} />);
+  }
+  return (
+    <Svg width={W} height={H} style={StyleSheet.absoluteFill}>
+      <Defs>
+        <Pattern id="grain" patternUnits="userSpaceOnUse" width={14} height={14}>
+          <Rect width={14} height={14} fill={UI.asphalt} />
+          <Circle cx={3} cy={4} r={0.9} fill={UI.asphaltDark} />
+          <Circle cx={10} cy={9} r={0.8} fill="#66717E" />
+          <Circle cx={6} cy={12} r={0.7} fill={UI.asphaltDark} />
+        </Pattern>
+      </Defs>
+      <Rect width={W} height={H} rx={10} fill="url(#grain)" />
+      {lines}
+    </Svg>
+  );
+}
+
 function Bus({ bus, cell, boardW, boardH, anim, highlighted, disabled, onPress, onExitDone }) {
   const offset = useRef(new Animated.Value(0)).current;
   const pulse = useRef(new Animated.Value(0)).current;
+  const press = useRef(new Animated.Value(1)).current;
   const vertical = isVertical(bus.dir);
   const { dx, dy } = DIRS[bus.dir];
 
@@ -66,18 +86,21 @@ function Bus({ bus, cell, boardW, boardH, anim, highlighted, disabled, onPress, 
     if (!anim) return;
     offset.setValue(0);
     if (anim.kind === 'exit') {
-      const far = (vertical ? boardH : boardW) + cell * bus.len;
-      Animated.timing(offset, {
-        toValue: far,
-        duration: 260 + anim.distance * 35,
-        easing: Easing.in(Easing.quad),
-        useNativeDriver: ND,
-      }).start(() => onExitDone());
-    } else if (anim.kind === 'bump') {
-      const to = anim.distance * cell + cell * 0.18;
+      const far = (vertical ? boardH : boardW) + cell * (bus.len + 1);
       Animated.sequence([
-        Animated.timing(offset, { toValue: to, duration: 90 + anim.distance * 40, easing: Easing.in(Easing.quad), useNativeDriver: ND }),
-        Animated.spring(offset, { toValue: 0, friction: 4, tension: 120, useNativeDriver: ND }),
+        Animated.timing(offset, { toValue: -cell * 0.08, duration: 70, useNativeDriver: ND }),
+        Animated.timing(offset, {
+          toValue: far,
+          duration: 300 + anim.distance * 30,
+          easing: Easing.in(Easing.cubic),
+          useNativeDriver: ND,
+        }),
+      ]).start(() => onExitDone());
+    } else if (anim.kind === 'bump') {
+      const to = anim.distance * cell + cell * 0.14;
+      Animated.sequence([
+        Animated.timing(offset, { toValue: to, duration: 110 + anim.distance * 45, easing: Easing.in(Easing.quad), useNativeDriver: ND }),
+        Animated.spring(offset, { toValue: 0, friction: 3.5, tension: 140, useNativeDriver: ND }),
       ]).start();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -90,28 +113,26 @@ function Bus({ bus, cell, boardW, boardH, anim, highlighted, disabled, onPress, 
     }
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(pulse, { toValue: 1, duration: 450, useNativeDriver: ND }),
-        Animated.timing(pulse, { toValue: 0, duration: 450, useNativeDriver: ND }),
+        Animated.timing(pulse, { toValue: 1, duration: 420, easing: Easing.inOut(Easing.quad), useNativeDriver: ND }),
+        Animated.timing(pulse, { toValue: 0, duration: 420, easing: Easing.inOut(Easing.quad), useNativeDriver: ND }),
       ])
     );
     loop.start();
     return () => loop.stop();
   }, [highlighted, pulse]);
 
-  const w = (vertical ? 1 : bus.len) * cell - PAD * 2;
-  const h = (vertical ? bus.len : 1) * cell - PAD * 2;
+  const length = bus.len * cell - PAD * 2;
+  const thick = cell - PAD * 2;
+  const w = vertical ? thick : length;
+  const h = vertical ? length : thick;
   const color = BUS_COLORS[bus.color] || '#999';
   const translate = vertical
     ? [{ translateY: Animated.multiply(offset, dy) }]
     : [{ translateX: Animated.multiply(offset, dx) }];
-  const scale = pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.08] });
+  const scale = Animated.multiply(press, pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.07] }));
 
-  // windows along the body, arrow on the nose
-  const windows = [];
-  const nWin = bus.len * 2 - 1;
-  for (let i = 0; i < nWin; i++) {
-    windows.push(<View key={i} style={[styles.window, vertical ? { height: (h - 24) / nWin - 3, width: w * 0.5 } : { width: (w - 24) / nWin - 3, height: h * 0.5 }]} />);
-  }
+  const pressIn = () => Animated.spring(press, { toValue: 0.94, speed: 40, bounciness: 0, useNativeDriver: ND }).start();
+  const pressOut = () => Animated.spring(press, { toValue: 1, speed: 20, bounciness: 10, useNativeDriver: ND }).start();
 
   return (
     <Animated.View
@@ -120,69 +141,44 @@ function Bus({ bus, cell, boardW, boardH, anim, highlighted, disabled, onPress, 
         { left: bus.x * cell + PAD, top: bus.y * cell + PAD, width: w, height: h, transform: [...translate, { scale }], zIndex: anim && anim.kind === 'exit' ? 10 : 1 },
       ]}
     >
+      {highlighted && <View style={[styles.glow, { borderRadius: Math.min(thick * 0.3, 16) }]} />}
       <Pressable
         testID={'bus-' + bus.id}
         accessibilityLabel={`bus ${bus.color} ${bus.dir}`}
         onPress={onPress}
+        onPressIn={pressIn}
+        onPressOut={pressOut}
         disabled={disabled}
-        style={({ pressed }) => [
-          styles.bus,
-          { backgroundColor: color, flexDirection: vertical ? 'column' : 'row', opacity: pressed ? 0.85 : 1 },
-          highlighted && styles.busHint,
-        ]}
+        style={StyleSheet.absoluteFill}
       >
-        {(bus.dir === 'down' || bus.dir === 'right') && <View style={windowsRow(vertical)}>{windows}</View>}
-        <View style={[styles.nose, vertical ? { height: 22, width: '100%' } : { width: 22, height: '100%' }]}>
-          <Text style={[styles.arrow, { fontSize: Math.min(18, cell * 0.32) }]}>{ARROWS[bus.dir]}</Text>
-        </View>
-        {(bus.dir === 'up' || bus.dir === 'left') && <View style={windowsRow(vertical)}>{windows}</View>}
+        <BusArt color={color} dir={bus.dir} length={length} thick={thick} />
       </Pressable>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  lot: {
-    backgroundColor: UI.asphalt,
-    borderRadius: 14,
-    padding: 4,
-    borderWidth: 3,
-    borderColor: UI.accent,
-    borderStyle: 'dashed',
+  frame: {
+    backgroundColor: UI.grass,
+    borderRadius: 22,
+    padding: FRAME,
+    borderBottomWidth: 6,
+    borderBottomColor: UI.grassDark,
+    shadowColor: '#0A1E50',
+    shadowOpacity: 0.3,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 8,
   },
-  vline: { position: 'absolute', top: 0, width: 1, backgroundColor: UI.asphaltLine },
-  hline: { position: 'absolute', left: 0, height: 1, backgroundColor: UI.asphaltLine },
-  wall: {
-    position: 'absolute',
-    backgroundColor: UI.wall,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: '#94A3B8',
-  },
-  wallText: { color: '#CBD5E1', fontWeight: '900' },
   busWrap: { position: 'absolute' },
-  bus: {
-    flex: 1,
-    borderRadius: 10,
-    overflow: 'hidden',
-    borderWidth: 2,
-    borderColor: 'rgba(0,0,0,0.25)',
-    alignItems: 'center',
+  glow: {
+    position: 'absolute',
+    left: -4,
+    top: -4,
+    right: -4,
+    bottom: -4,
+    borderWidth: 3,
+    borderColor: '#FFFFFF',
+    backgroundColor: 'rgba(255,255,255,0.25)',
   },
-  busHint: { borderColor: '#FFFFFF', borderWidth: 3 },
-  nose: { alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.18)' },
-  arrow: { color: '#FFFFFF', fontWeight: '900' },
-  window: { backgroundColor: 'rgba(255,255,255,0.75)', borderRadius: 3 },
 });
-
-function windowsRow(vertical) {
-  return {
-    flex: 1,
-    flexDirection: vertical ? 'column' : 'row',
-    alignItems: 'center',
-    justifyContent: 'space-evenly',
-    padding: 3,
-  };
-}

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { setAdSimulator } from '../monetization/ads';
-import { UI } from '../theme';
+import { FONT, UI } from '../theme';
 
 /**
  * Stand-in for AdMob full-screen ads in Expo Go / web, so the whole flow
@@ -60,11 +60,11 @@ export default function AdSimulator() {
 
 const styles = StyleSheet.create({
   wrap: { flex: 1, backgroundColor: '#000', alignItems: 'center', justifyContent: 'center', padding: 24 },
-  tag: { color: UI.accent, fontWeight: '800', letterSpacing: 1, marginBottom: 20 },
+  tag: { color: UI.accent, fontFamily: FONT.bold, letterSpacing: 1, marginBottom: 20 },
   big: { fontSize: 80 },
   text: { color: '#ddd', textAlign: 'center', marginVertical: 20 },
-  count: { color: '#fff', fontSize: 40, fontWeight: '900' },
+  count: { color: '#fff', fontSize: 40, fontFamily: FONT.bold },
   btn: { backgroundColor: UI.good, paddingHorizontal: 30, paddingVertical: 14, borderRadius: 30 },
-  btnText: { color: '#fff', fontWeight: '800', fontSize: 16 },
+  btnText: { color: '#fff', fontFamily: FONT.bold, fontSize: 16 },
   skip: { color: '#888', marginTop: 24 },
 });

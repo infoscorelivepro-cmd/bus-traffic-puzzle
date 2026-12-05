@@ -1,5 +1,5 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
-import { LayoutAnimation, Modal, Platform, Pressable, StyleSheet, Text, UIManager, View, useWindowDimensions } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, LayoutAnimation, Modal, Platform, Pressable, StyleSheet, Text, UIManager, View, useWindowDimensions } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import Board from '../components/Board';
 import { Dock, Queue } from '../components/Dock';
@@ -8,7 +8,9 @@ import { addDockSlot, addMoves, capacityOf, createState, tapBus } from '../game/
 import { hint as solverHint } from '../game/solver';
 import { showRewarded } from '../monetization/ads';
 import { MONETIZATION } from '../monetization/config';
-import { UI } from '../theme';
+import { FONT, UI } from '../theme';
+import { Card, CoinPill, GameButton, IconButton } from '../components/ui';
+import { CoinArt, PowerIcon, StarArt } from '../components/art';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -50,7 +52,7 @@ export default function GameScreen({ levelId, progress, noAds, onBack, onSpendCo
   const [hideModals, setHideModals] = useState(false); // while a full-screen ad is on top
   const { width: winW, height: winH } = useWindowDimensions();
 
-  const cell = Math.floor(Math.min((Math.min(winW, 480) - 48) / level.width, (winH * 0.52) / level.height, 72));
+  const cell = Math.max(28, Math.floor(Math.min((Math.min(winW, 480) - 44) / level.width, (winH - 420) / level.height, 72)));
   const capacity = capacityOf(level);
 
   const flash = (msg) => {
@@ -169,17 +171,26 @@ export default function GameScreen({ levelId, progress, noAds, onBack, onSpendCo
   return (
     <View style={styles.wrap}>
       <View style={styles.topBar}>
-        <Pressable onPress={onBack} hitSlop={12}><Text style={styles.back}>‹</Text></Pressable>
-        <View style={styles.levelBadge}><Text style={styles.levelText}>LIVELLO {level.id}</Text></View>
-        <Text style={styles.coins}>🪙 {progress.coins}</Text>
+        <IconButton label="‹" onPress={onBack} />
+        <View style={styles.levelBadge}>
+          <Text style={styles.levelSmall}>LIVELLO</Text>
+          <Text style={styles.levelText}>{level.id}</Text>
+        </View>
+        <CoinPill coins={progress.coins} />
       </View>
       <View style={styles.statsRow}>
-        <Text style={[styles.moves, state.movesLeft <= 2 && { color: UI.bad }]}>Mosse: {state.movesLeft}</Text>
-        <Text style={styles.busesLeft}>🚌 {state.parked.length} nel parcheggio</Text>
+        <View style={[styles.stat, state.movesLeft <= 2 && { backgroundColor: UI.bad }]}>
+          <Text style={styles.statNum}>{state.movesLeft}</Text>
+          <Text style={styles.statLabel}>mosse</Text>
+        </View>
+        <View style={styles.stat}>
+          <Text style={styles.statNum}>{state.parked.length}</Text>
+          <Text style={styles.statLabel}>bus da liberare</Text>
+        </View>
       </View>
 
       <Queue queue={state.queue} />
-      <Dock dock={state.dock} capacity={capacity} />
+      <Dock dock={state.dock} capacity={capacity} width={Math.min(winW, 480)} />
 
       <View style={styles.boardArea}>
         <Board
@@ -196,91 +207,128 @@ export default function GameScreen({ levelId, progress, noAds, onBack, onSpendCo
       </View>
 
       <View style={styles.powerUps}>
-        <PowerUp icon="↩️" label="Annulla" cost={COST.undo} onPress={undo} disabled={!history.length} />
-        <PowerUp icon="💡" label="Aiuto" cost={COST.hint} onPress={doHint} />
-        <PowerUp icon="🅿️" label="+1 posto" cost={COST.slot} onPress={buySlot} disabled={slotBought} />
-        <PowerUp icon={noAds ? '🎁' : '▶️'} label={`+${MONETIZATION.ads.rewardedMoves} mosse`} cost={noAds ? 'gratis' : 'video'} onPress={bonusMoves} />
+        <PowerUp icon="undo" label="Annulla" cost={COST.undo} color="#9B5CFF" dark="#7438D8" onPress={undo} disabled={!history.length} />
+        <PowerUp icon="hint" label="Aiuto" cost={COST.hint} color="#FFB020" dark="#D98A00" onPress={doHint} />
+        <PowerUp icon="slot" label="+1 posto" cost={COST.slot} color="#2E86FF" dark="#1B5FCC" onPress={buySlot} disabled={slotBought} />
+        <PowerUp icon={noAds ? 'gift' : 'video'} label={`+${MONETIZATION.ads.rewardedMoves} mosse`} cost={noAds ? 'gratis' : 'video'} color="#FF8A2A" dark="#D9661A" onPress={bonusMoves} />
       </View>
 
       <Modal visible={state.status === 'won' && !!reward && !hideModals} transparent animationType="fade">
         <View style={styles.overlay}>
-          <View style={styles.card}>
+          <Card style={styles.resultCard}>
+            <View style={styles.ribbon}><Text style={styles.ribbonText}>LIVELLO {level.id}</Text></View>
             <Text style={styles.cardTitle}>Parcheggio libero!</Text>
-            <Text style={styles.bigStars}>{'★'.repeat(reward ? reward.stars : 0)}<Text style={{ color: '#CBD5E1' }}>{'★'.repeat(3 - (reward ? reward.stars : 0))}</Text></Text>
-            <Text style={styles.cardText}>+{reward ? reward.coins : 0} 🪙</Text>
+            <View style={styles.starsRow}>
+              {[0, 1, 2].map((i) => (
+                <StarPop key={i} index={i} on={!!reward && i < reward.stars} big={i === 1} />
+              ))}
+            </View>
+            <View style={styles.rewardRow}>
+              <CoinArt size={28} />
+              <Text style={styles.rewardText}>+{reward ? reward.coins : 0}</Text>
+            </View>
             {hasNext ? (
-              <Pressable style={styles.btnGood} onPress={() => withModalsHidden(() => onNext(level.id + 1))}><Text style={styles.btnText}>Livello successivo</Text></Pressable>
+              <GameButton title="Avanti" onPress={() => withModalsHidden(() => onNext(level.id + 1))} style={styles.fullBtn} />
             ) : (
-              <Text style={styles.cardText}>Hai completato tutti i livelli! 🎉</Text>
+              <Text style={styles.cardText}>Hai completato tutti i livelli!</Text>
             )}
-            <Pressable style={styles.btnPlain} onPress={restart}><Text style={styles.btnPlainText}>Rigioca</Text></Pressable>
-            <Pressable style={styles.btnPlain} onPress={onBack}><Text style={styles.btnPlainText}>Menu</Text></Pressable>
-          </View>
+            <View style={styles.rowBtns}>
+              <GameButton small title="Rigioca" color={UI.blueBtn} dark={UI.blueBtnDark} onPress={restart} style={{ flex: 1 }} />
+              <GameButton small title="Menu" color="#8A9BB8" dark="#66789A" onPress={onBack} style={{ flex: 1 }} />
+            </View>
+          </Card>
         </View>
       </Modal>
 
       <Modal visible={state.status === 'lost' && !hideModals} transparent animationType="fade">
         <View style={styles.overlay}>
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>{lostReason === 'moves' ? 'Mosse finite!' : 'Imbarco bloccato!'}</Text>
+          <Card style={styles.resultCard}>
+            <View style={[styles.ribbon, { backgroundColor: UI.bad }]}><Text style={styles.ribbonText}>OPS!</Text></View>
+            <Text style={styles.cardTitle}>{lostReason === 'moves' ? 'Mosse finite' : 'Fermata piena'}</Text>
             <Text style={styles.cardText}>
               {lostReason === 'moves'
                 ? 'Ci sono ancora bus nel parcheggio.'
-                : 'Tutti i posti d\'imbarco sono occupati e il primo passeggero non ha un bus del suo colore.'}
+                : 'I posti alla fermata sono occupati e il primo passeggero non trova un bus del suo colore.'}
             </Text>
-            <Pressable style={styles.btnAd} onPress={revive}>
-              <Text style={styles.btnText}>
-                {noAds ? '🎁 ' : '▶ Guarda video: '}
-                {lostReason === 'moves' ? `+${MONETIZATION.ads.rewardedMoves} mosse` : '+1 posto d\'imbarco'}
-              </Text>
-            </Pressable>
-            <Pressable style={styles.btnGood} onPress={restart}><Text style={styles.btnText}>Riprova</Text></Pressable>
-            {history.length > 0 && (
-              <Pressable style={styles.btnPlain} onPress={undo}><Text style={styles.btnPlainText}>↩️ Annulla ultima mossa (🪙{COST.undo})</Text></Pressable>
-            )}
-            <Pressable style={styles.btnPlain} onPress={onBack}><Text style={styles.btnPlainText}>Menu</Text></Pressable>
-          </View>
+            <GameButton
+              title={lostReason === 'moves' ? `+${MONETIZATION.ads.rewardedMoves} mosse` : '+1 posto'}
+              subtitle={noAds ? 'gratis con Premium' : 'guarda un video'}
+              color="#FF8A2A"
+              dark="#D9661A"
+              onPress={revive}
+              style={styles.fullBtn}
+            />
+            <GameButton title="Riprova" onPress={restart} style={styles.fullBtn} />
+            <View style={styles.rowBtns}>
+              {history.length > 0 && <GameButton small title={`Annulla · ${COST.undo}`} color="#9B5CFF" dark="#7438D8" onPress={undo} style={{ flex: 1 }} />}
+              <GameButton small title="Menu" color="#8A9BB8" dark="#66789A" onPress={onBack} style={{ flex: 1 }} />
+            </View>
+          </Card>
         </View>
       </Modal>
     </View>
   );
 }
 
-function PowerUp({ icon, label, cost, onPress, disabled }) {
+function StarPop({ index, on, big }) {
+  const v = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.sequence([
+      Animated.delay(250 + index * 220),
+      Animated.spring(v, { toValue: 1, friction: 4, tension: 120, useNativeDriver: Platform.OS !== 'web' }),
+    ]).start();
+  }, [v, index]);
+  const scale = v.interpolate({ inputRange: [0, 1], outputRange: [0.2, 1] });
+  const rotate = v.interpolate({ inputRange: [0, 1], outputRange: ['-40deg', '0deg'] });
   return (
-    <Pressable onPress={onPress} disabled={disabled} style={({ pressed }) => [styles.power, disabled && { opacity: 0.4 }, pressed && { transform: [{ scale: 0.94 }] }]}>
-      <Text style={styles.powerIcon}>{icon}</Text>
-      <Text style={styles.powerLabel}>{label}</Text>
-      <Text style={styles.powerCost}>{typeof cost === 'number' ? `🪙${cost}` : cost}</Text>
+    <Animated.View style={{ transform: [{ scale }, { rotate }], marginTop: big ? 0 : 16 }}>
+      <StarArt size={big ? 72 : 56} on={on} />
+    </Animated.View>
+  );
+}
+
+function PowerUp({ icon, label, cost, onPress, disabled, color, dark }) {
+  return (
+    <Pressable onPress={onPress} disabled={disabled} style={({ pressed }) => [styles.powerWrap, disabled && { opacity: 0.45 }, pressed && { transform: [{ translateY: 3 }] }]}>
+      <View style={[styles.power, { backgroundColor: color, borderBottomColor: dark }]}>
+        <PowerIcon kind={icon} size={26} />
+        <Text style={styles.powerLabel}>{label}</Text>
+      </View>
+      <View style={styles.costTag}>
+        {typeof cost === 'number' && <CoinArt size={13} />}
+        <Text style={styles.powerCost}>{cost}</Text>
+      </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, backgroundColor: UI.bg },
-  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingTop: 8 },
-  back: { color: UI.text, fontSize: 36, fontWeight: '300', width: 60 },
-  levelBadge: { backgroundColor: '#7C3AED', paddingHorizontal: 14, paddingVertical: 6, borderRadius: 16 },
-  levelText: { color: '#fff', fontWeight: '900' },
-  coins: { backgroundColor: UI.accent, fontWeight: '900', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12, overflow: 'hidden', color: '#0F172A', minWidth: 60, textAlign: 'center' },
-  statsRow: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16, paddingTop: 6 },
-  moves: { color: UI.text, fontWeight: '800', fontSize: 16 },
-  busesLeft: { color: UI.textDim, fontWeight: '700' },
+  wrap: { flex: 1 },
+  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingTop: 6 },
+  levelBadge: { alignItems: 'center' },
+  levelSmall: { color: 'rgba(255,255,255,0.85)', fontFamily: FONT.semi, fontSize: 12, letterSpacing: 1 },
+  levelText: { color: '#fff', fontFamily: FONT.bold, fontSize: 30, lineHeight: 32, textShadowColor: 'rgba(12,30,80,0.35)', textShadowOffset: { width: 0, height: 3 }, textShadowRadius: 0 },
+  statsRow: { flexDirection: 'row', justifyContent: 'center', gap: 10, paddingVertical: 8 },
+  stat: { flexDirection: 'row', alignItems: 'baseline', gap: 5, backgroundColor: 'rgba(12,30,80,0.32)', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 3 },
+  statNum: { color: '#fff', fontFamily: FONT.bold, fontSize: 20 },
+  statLabel: { color: 'rgba(255,255,255,0.85)', fontFamily: FONT.semi, fontSize: 13 },
   boardArea: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  toast: { position: 'absolute', bottom: 8, backgroundColor: 'rgba(0,0,0,0.8)', color: '#fff', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 12, overflow: 'hidden', fontWeight: '700' },
-  powerUps: { flexDirection: 'row', justifyContent: 'space-evenly', paddingVertical: 10, paddingHorizontal: 8, backgroundColor: UI.bgDark },
-  power: { alignItems: 'center', backgroundColor: UI.asphalt, borderRadius: 14, paddingVertical: 8, width: 78 },
-  powerIcon: { fontSize: 22 },
-  powerLabel: { color: UI.text, fontSize: 11, fontWeight: '700', marginTop: 2 },
-  powerCost: { color: UI.accent, fontSize: 10, fontWeight: '700' },
-  overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center', padding: 24 },
-  card: { backgroundColor: '#fff', borderRadius: 22, padding: 22, alignSelf: 'stretch', alignItems: 'center', maxWidth: 420 },
-  cardTitle: { fontSize: 24, fontWeight: '900', color: '#0F172A', marginBottom: 8 },
-  cardText: { color: '#475569', textAlign: 'center', marginBottom: 14, fontSize: 16 },
-  bigStars: { fontSize: 44, color: UI.accent, marginBottom: 4 },
-  btnGood: { backgroundColor: UI.good, borderRadius: 24, paddingVertical: 12, alignSelf: 'stretch', alignItems: 'center', marginBottom: 8 },
-  btnAd: { backgroundColor: '#F97316', borderRadius: 24, paddingVertical: 12, alignSelf: 'stretch', alignItems: 'center', marginBottom: 8 },
-  btnText: { color: '#fff', fontWeight: '900', fontSize: 16 },
-  btnPlain: { paddingVertical: 8 },
-  btnPlainText: { color: '#2563EB', fontWeight: '700' },
+  toast: { position: 'absolute', bottom: 8, backgroundColor: 'rgba(12,30,80,0.85)', color: '#fff', paddingHorizontal: 16, paddingVertical: 9, borderRadius: 14, overflow: 'hidden', fontFamily: FONT.semi },
+  powerUps: { flexDirection: 'row', justifyContent: 'space-evenly', paddingTop: 6, paddingBottom: 10, paddingHorizontal: 6 },
+  powerWrap: { alignItems: 'center' },
+  power: { alignItems: 'center', justifyContent: 'center', borderRadius: 18, width: 76, height: 64, borderBottomWidth: 5 },
+  powerLabel: { color: '#fff', fontFamily: FONT.semi, fontSize: 12, marginTop: 1 },
+  costTag: { flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: '#fff', borderRadius: 10, paddingHorizontal: 7, paddingVertical: 1, marginTop: -8 },
+  powerCost: { color: UI.ink, fontFamily: FONT.bold, fontSize: 11 },
+  overlay: { flex: 1, backgroundColor: 'rgba(12,30,80,0.55)', alignItems: 'center', justifyContent: 'center', padding: 24 },
+  resultCard: { alignSelf: 'stretch', alignItems: 'center', maxWidth: 400, width: '100%', paddingTop: 34 },
+  ribbon: { position: 'absolute', top: -18, alignSelf: 'center', backgroundColor: UI.blueBtn, paddingHorizontal: 22, paddingVertical: 6, borderRadius: 16, borderBottomWidth: 4, borderBottomColor: UI.blueBtnDark },
+  ribbonText: { color: '#fff', fontFamily: FONT.bold, fontSize: 16, letterSpacing: 1 },
+  cardTitle: { fontSize: 28, fontFamily: FONT.bold, color: UI.ink, marginBottom: 6, textAlign: 'center' },
+  cardText: { color: UI.inkSoft, textAlign: 'center', marginBottom: 16, fontSize: 16, fontFamily: FONT.medium },
+  starsRow: { flexDirection: 'row', gap: 6, marginVertical: 6 },
+  rewardRow: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: UI.panelSoft, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 6, marginBottom: 16 },
+  rewardText: { fontFamily: FONT.bold, fontSize: 24, color: UI.ink },
+  fullBtn: { alignSelf: 'stretch', marginBottom: 10 },
+  rowBtns: { flexDirection: 'row', gap: 10, alignSelf: 'stretch' },
 });
