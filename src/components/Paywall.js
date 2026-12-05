@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { buyPlan, getPlans, isSimulated, restore } from '../monetization/purchases';
-import { UI } from '../theme';
+import { FONT, UI } from '../theme';
 
 export default function Paywall({ visible, onClose, onPurchased }) {
   const [plans, setPlans] = useState(null);
@@ -67,17 +67,17 @@ export default function Paywall({ visible, onClose, onPurchased }) {
 const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: '#fff', padding: 22, borderTopLeftRadius: 24, borderTopRightRadius: 24 },
-  title: { fontSize: 22, fontWeight: '900', textAlign: 'center', color: '#0F172A' },
+  title: { fontSize: 22, fontFamily: FONT.bold, textAlign: 'center', color: UI.ink },
   subtitle: { textAlign: 'center', color: '#475569', marginVertical: 12 },
   plan: { borderRadius: 14, padding: 16, marginBottom: 10, backgroundColor: '#F1F5F9', alignItems: 'center' },
   planBest: { backgroundColor: UI.good },
-  badge: { position: 'absolute', top: -9, right: 12, backgroundColor: UI.accent, fontSize: 10, fontWeight: '900', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8, overflow: 'hidden' },
-  planTitle: { fontWeight: '800', color: '#0F172A' },
-  planPrice: { fontSize: 20, fontWeight: '900', color: '#0F172A' },
-  period: { fontSize: 13, fontWeight: '600' },
+  badge: { position: 'absolute', top: -9, right: 12, backgroundColor: UI.accent, fontSize: 10, fontFamily: FONT.bold, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8, overflow: 'hidden' },
+  planTitle: { fontFamily: FONT.bold, color: '#0F172A' },
+  planPrice: { fontSize: 20, fontFamily: FONT.bold, color: '#0F172A' },
+  period: { fontSize: 13, fontFamily: FONT.semi },
   msg: { textAlign: 'center', color: UI.bad, marginTop: 6 },
   note: { textAlign: 'center', color: '#64748B', fontSize: 11, marginTop: 6 },
   footer: { flexDirection: 'row', justifyContent: 'space-around', marginTop: 12 },
-  link: { color: '#2563EB', fontWeight: '700', padding: 6 },
+  link: { color: '#2563EB', fontFamily: FONT.semi, padding: 6 },
   legal: { textAlign: 'center', color: '#94A3B8', fontSize: 10, marginTop: 8 },
 });

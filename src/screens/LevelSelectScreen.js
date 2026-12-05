@@ -1,24 +1,34 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LEVELS } from '../game/levels';
-import { UI } from '../theme';
+import { CoinPill, IconButton } from '../components/ui';
+import { FONT, UI } from '../theme';
 
 export default function LevelSelectScreen({ progress, onBack, onPick }) {
   return (
     <View style={styles.wrap}>
       <View style={styles.header}>
-        <Pressable onPress={onBack} hitSlop={12}><Text style={styles.back}>‹ Indietro</Text></Pressable>
+        <IconButton label="‹" onPress={onBack} />
         <Text style={styles.title}>Livelli</Text>
-        <View style={{ width: 80 }} />
+        <CoinPill coins={progress.coins} />
       </View>
       <ScrollView contentContainerStyle={styles.grid}>
         {LEVELS.map((l) => {
           const locked = l.id > progress.unlocked;
+          const current = l.id === progress.unlocked;
           const stars = progress.stars[l.id] || 0;
+          const bg = locked ? '#9DB3D6' : current ? UI.accent : stars ? UI.good : UI.blueBtn;
+          const dark = locked ? '#7F97BE' : current ? UI.accentDark : stars ? UI.goodDark : UI.blueBtnDark;
           return (
-            <Pressable key={l.id} disabled={locked} onPress={() => onPick(l.id)} style={[styles.cell, locked && styles.locked, stars > 0 && styles.done]}>
-              <Text style={styles.num}>{locked ? '🔒' : l.id}</Text>
-              {!locked && <Text style={styles.stars}>{'★'.repeat(stars)}{'☆'.repeat(3 - stars)}</Text>}
+            <Pressable key={l.id} disabled={locked} onPress={() => onPick(l.id)} style={({ pressed }) => [pressed && { transform: [{ translateY: 3 }] }]}>
+              <View style={[styles.cell, { backgroundColor: bg, borderBottomColor: dark }]}>
+                <Text style={[styles.num, current && { color: UI.ink }, locked && { opacity: 0.6 }]}>{l.id}</Text>
+                <View style={styles.starsRow}>
+                  {[0, 1, 2].map((i) => (
+                    <Text key={i} style={[styles.star, { color: i < stars ? '#FFE27A' : 'rgba(255,255,255,0.35)' }]}>★</Text>
+                  ))}
+                </View>
+              </View>
             </Pressable>
           );
         })}
@@ -28,14 +38,12 @@ export default function LevelSelectScreen({ progress, onBack, onPick }) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, backgroundColor: UI.bg },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16 },
-  back: { color: UI.text, fontSize: 16, fontWeight: '700', width: 80 },
-  title: { color: UI.text, fontSize: 22, fontWeight: '900' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12, padding: 16 },
-  cell: { width: 64, height: 64, borderRadius: 14, backgroundColor: '#3B82F6', alignItems: 'center', justifyContent: 'center' },
-  done: { backgroundColor: UI.good },
-  locked: { backgroundColor: UI.asphalt },
-  num: { color: '#fff', fontSize: 20, fontWeight: '900' },
-  stars: { color: UI.accent, fontSize: 10 },
+  wrap: { flex: 1 },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14 },
+  title: { color: '#fff', fontSize: 30, fontFamily: FONT.bold, textShadowColor: '#1B4FB8', textShadowOffset: { width: 0, height: 3 }, textShadowRadius: 0 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12, padding: 14, paddingBottom: 40 },
+  cell: { width: 68, height: 72, borderRadius: 20, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 5 },
+  num: { color: '#fff', fontSize: 26, fontFamily: FONT.bold, lineHeight: 30 },
+  starsRow: { flexDirection: 'row' },
+  star: { fontSize: 12 },
 });

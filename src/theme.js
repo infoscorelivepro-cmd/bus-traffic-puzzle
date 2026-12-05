@@ -1,26 +1,56 @@
+// Visual theme: bright, toy-like city puzzle.
+
 export const BUS_COLORS = {
-  red: '#EF4444',
-  blue: '#3B82F6',
-  green: '#22C55E',
-  yellow: '#EAB308',
-  purple: '#A855F7',
-  orange: '#F97316',
-  pink: '#EC4899',
-  teal: '#14B8A6',
+  red: '#FF4757',
+  blue: '#2E86FF',
+  green: '#26D07C',
+  yellow: '#FFC93C',
+  purple: '#9B5CFF',
+  orange: '#FF8A2A',
+  pink: '#FF5FB4',
+  teal: '#14C8C0',
 };
+
+/** Lighten (amt > 0) or darken (amt < 0) a #RRGGBB colour. */
+export function shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const mix = (c) => {
+    const v = amt >= 0 ? c + (255 - c) * amt : c * (1 + amt);
+    return Math.max(0, Math.min(255, Math.round(v)));
+  };
+  const r = mix((n >> 16) & 255);
+  const g = mix((n >> 8) & 255);
+  const b = mix(n & 255);
+  return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
+}
 
 export const UI = {
-  bg: '#1E293B',
-  bgDark: '#0F172A',
-  asphalt: '#334155',
-  asphaltLine: '#475569',
-  wall: '#64748B',
-  card: '#F8FAFC',
-  text: '#F8FAFC',
-  textDim: '#94A3B8',
-  accent: '#FACC15',
-  good: '#22C55E',
-  bad: '#EF4444',
+  skyTop: '#5CC8FF',
+  skyBottom: '#2F7CF6',
+  grass: '#7BD65A',
+  grassDark: '#4FAE36',
+  asphalt: '#59636F',
+  asphaltDark: '#4A535E',
+  line: 'rgba(255,255,255,0.55)',
+  curb: '#E9EEF4',
+  text: '#FFFFFF',
+  ink: '#1C2B4A',
+  inkSoft: '#5A6B8C',
+  panel: '#FFFFFF',
+  panelSoft: '#EEF4FF',
+  accent: '#FFC93C',
+  accentDark: '#E0A010',
+  good: '#26C25E',
+  goodDark: '#169A43',
+  bad: '#FF4757',
+  badDark: '#D12A3A',
+  blueBtn: '#2E86FF',
+  blueBtnDark: '#1B5FCC',
+  shadow: 'rgba(12,30,80,0.28)',
 };
 
-export const ARROWS = { up: '▲', down: '▼', left: '◀', right: '▶' };
+export const FONT = {
+  medium: 'Fredoka_500Medium',
+  semi: 'Fredoka_600SemiBold',
+  bold: 'Fredoka_700Bold',
+};

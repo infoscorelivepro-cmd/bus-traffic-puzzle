@@ -14,6 +14,8 @@ import { initAds, showInterstitial } from './src/monetization/ads';
 import { initPurchases, isSimulated } from './src/monetization/purchases';
 import { MONETIZATION } from './src/monetization/config';
 import { UI } from './src/theme';
+import { Sky } from './src/components/ui';
+import { useFonts, Fredoka_500Medium, Fredoka_600SemiBold, Fredoka_700Bold } from '@expo-google-fonts/fredoka';
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -23,6 +25,7 @@ export default function App() {
   const [adsReady, setAdsReady] = useState(false);
   const [paywall, setPaywall] = useState(false);
   const progressRef = useRef(progress);
+  const [fontsLoaded, fontError] = useFonts({ Fredoka_500Medium, Fredoka_600SemiBold, Fredoka_700Bold });
 
   const updateProgress = useCallback((fn) => {
     const next = fn(progressRef.current);
@@ -87,8 +90,8 @@ export default function App() {
   };
 
   let content;
-  if (!ready) {
-    content = <ActivityIndicator style={{ flex: 1 }} color={UI.accent} />;
+  if (!ready || (!fontsLoaded && !fontError)) {
+    content = <ActivityIndicator style={{ flex: 1 }} color="#FFFFFF" />;
   } else if (screen.name === 'levels') {
     content = <LevelSelectScreen progress={progress} onBack={() => setScreen({ name: 'home' })} onPick={goToLevel} />;
   } else if (screen.name === 'game') {
@@ -119,16 +122,18 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.root}>
-        <StatusBar style="light" />
-        <View style={styles.root}>{content}</View>
-        <Paywall visible={paywall} onClose={() => setPaywall(false)} onPurchased={onPurchased} />
-        <AdSimulator />
-      </SafeAreaView>
+      <Sky>
+        <SafeAreaView style={styles.root}>
+          <StatusBar style="light" />
+          <View style={styles.root}>{content}</View>
+          <Paywall visible={paywall} onClose={() => setPaywall(false)} onPurchased={onPurchased} />
+          <AdSimulator />
+        </SafeAreaView>
+      </Sky>
     </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: UI.bg },
+  root: { flex: 1 },
 });

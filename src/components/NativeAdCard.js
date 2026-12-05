@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { getAdsLib, getNativeUnitId } from '../monetization/ads';
-import { UI } from '../theme';
+import { FONT, UI } from '../theme';
 
 /** Native ad on the Home screen. Real AdMob native ad in builds, placeholder otherwise. */
 export default function NativeAdCard({ adsReady }) {
@@ -67,11 +67,11 @@ export default function NativeAdCard({ adsReady }) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: UI.card, borderRadius: 14, padding: 12, alignSelf: 'stretch' },
-  label: { fontSize: 10, color: '#64748B', fontWeight: '700', marginBottom: 6 },
+  card: { backgroundColor: UI.panel, borderRadius: 14, padding: 12, alignSelf: 'stretch' },
+  label: { fontSize: 10, color: '#64748B', fontFamily: FONT.semi, marginBottom: 6 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   icon: { width: 44, height: 44, borderRadius: 10 },
-  headline: { fontWeight: '800', color: '#0F172A' },
+  headline: { fontFamily: FONT.bold, color: '#0F172A' },
   body: { color: '#475569', fontSize: 12 },
-  cta: { backgroundColor: '#2563EB', color: '#fff', fontWeight: '800', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, overflow: 'hidden' },
+  cta: { backgroundColor: '#2563EB', color: '#fff', fontFamily: FONT.bold, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, overflow: 'hidden' },
 });
